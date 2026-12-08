@@ -1,85 +1,124 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --color-background: var(--color-background);
-  --color-foreground: var(--color-foreground);
-  --color-accent: #00d4ff;
-  --color-accent-strong: #0088ff;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  /* Neutral scale teinté bleu nuit (cohérent avec le logo FPH circuit board) */
-  --color-zinc-50: #f2f7fc;
-  --color-zinc-100: #e6eef7;
-  --color-zinc-200: #d5e1ee;
-  --color-zinc-300: #b6c6d9;
-  --color-zinc-400: #8fa3bd;
-  --color-zinc-500: #64799a;
-  --color-zinc-600: #46597a;
-  --color-zinc-700: #2c3d5c;
-  --color-zinc-800: #1a2b46;
-  --color-zinc-900: #101f38;
-  --color-zinc-950: #081120;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --color-background: #f2f7fc;
-  --color-foreground: #0a1628;
+  --bg: #f5f2ec;
+  --fg: #1b1a17;
+  --muted: #5f5b52;
+  --border: #d9d4c9;
+  --surface: #ece7dd;
+  --accent: #c2410c;
+  --accent-hover: #a63609;
+  --accent-fg: #f5f2ec;
 }
 
 .dark {
-  --color-background: #081120;
-  --color-foreground: #e8f1fb;
+  --bg: #14130f;
+  --fg: #ece8de;
+  --muted: #a29d90;
+  --border: #2e2c25;
+  --surface: #1c1b16;
+  --accent: #e8793f;
+  --accent-hover: #f18c56;
+  --accent-fg: #14130f;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-fg);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-geist-mono);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1a2b46 transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(0, 212, 255, 0.3);
+  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
   color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Blog prose */
 .blog-prose h2 {
-  @apply text-2xl font-bold tracking-tight text-foreground mt-10 mb-4;
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  @apply text-2xl sm:text-3xl text-foreground mt-12 mb-4 leading-snug;
 }
 
 .blog-prose h3 {
-  @apply text-xl font-semibold text-foreground mt-8 mb-3;
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  @apply text-xl sm:text-2xl text-foreground mt-8 mb-3 leading-snug;
 }
 
 .blog-prose p {
-  @apply mb-5 leading-relaxed text-zinc-700 dark:text-zinc-300;
+  @apply mb-5 text-[17px] sm:text-[18px] leading-[1.65] text-foreground;
 }
 
 .blog-prose ul {
-  @apply mb-5 pl-5 list-disc space-y-2 text-zinc-700 dark:text-zinc-300;
+  @apply mb-5 pl-5 list-disc space-y-2 text-[17px] sm:text-[18px] leading-[1.65] text-foreground;
 }
 
 .blog-prose ol {
-  @apply mb-5 pl-5 list-decimal space-y-2 text-zinc-700 dark:text-zinc-300;
+  @apply mb-5 pl-5 list-decimal space-y-2 text-[17px] sm:text-[18px] leading-[1.65] text-foreground;
 }
 
 .blog-prose li {
-  @apply leading-relaxed;
+  @apply leading-[1.65];
 }
 
 .blog-prose strong {
@@ -87,17 +126,25 @@ body {
 }
 
 .blog-prose blockquote {
-  @apply border-l-4 border-cyan-500 pl-4 italic text-zinc-600 dark:text-zinc-400 my-6;
+  @apply border-l-2 border-accent pl-5 not-italic text-muted my-6;
 }
 
 .blog-prose a {
-  @apply text-cyan-600 underline hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300;
+  @apply text-accent underline underline-offset-4 transition-colors hover:text-accent-hover;
 }
 
 .blog-prose code {
-  @apply rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200;
+  @apply rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.875em] text-foreground;
+}
+
+.blog-prose pre {
+  @apply my-6 overflow-x-auto rounded-md border border-border bg-surface p-4 font-mono text-sm leading-relaxed text-foreground;
+}
+
+.blog-prose pre code {
+  @apply border-0 bg-transparent p-0 text-inherit;
 }
 
 .blog-prose hr {
-  @apply my-8 border-zinc-200 dark:border-zinc-800;
+  @apply my-10 border-border;
 }

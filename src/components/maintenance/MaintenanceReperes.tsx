@@ -1,7 +1,3 @@
-"use client"
-
-import { motion } from "framer-motion"
-
 const REPERES = [
   {
     chiffre: "48 h ouvrées",
@@ -24,25 +20,22 @@ const REPERES = [
 
 export default function MaintenanceReperes() {
   return (
-    <section className="border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/20 py-12">
+    <section className="border-y border-border bg-surface py-14">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {REPERES.map((r, i) => (
-            <motion.div
-              key={r.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="text-center"
-            >
-              <p className={`font-extrabold text-[#00d4ff] ${r.small ? "text-xl" : "text-3xl"}`}>
+        <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {REPERES.map((r) => (
+            <div key={r.label} className="border-l border-border pl-5">
+              <dd
+                className={`font-serif font-medium text-foreground ${
+                  r.small ? "text-xl leading-snug" : "text-3xl leading-none"
+                }`}
+              >
                 {r.chiffre}
-              </p>
-              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{r.label}</p>
-            </motion.div>
+              </dd>
+              <dt className="mt-2.5 text-sm leading-[1.55] text-muted">{r.label}</dt>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )

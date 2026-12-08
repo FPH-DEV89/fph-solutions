@@ -47,17 +47,14 @@ export default async function BlogPage() {
   const posts = await getPosts();
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
-      <section className="border-b border-zinc-200 dark:border-zinc-800">
-        <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28">
-          <span className="inline-block rounded-full border border-zinc-200 bg-zinc-100 px-3 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-            Blog
-          </span>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+          <h1 className="font-serif text-4xl font-medium leading-[1.12] tracking-[-0.02em] text-foreground sm:text-5xl">
             Le blog
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 max-w-2xl text-[17px] leading-[1.6] text-muted sm:text-[18px]">
             IA, automatisation, technologie — des retours d&apos;expérience
             concrets, avec des chiffres réels.
           </p>
@@ -65,32 +62,32 @@ export default async function BlogPage() {
       </section>
 
       {/* Posts List */}
-      <section className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+      <section className="mx-auto max-w-4xl px-6 py-12 sm:py-20">
         {posts.length === 0 ? (
-          <p className="text-zinc-500 dark:text-zinc-400">
+          <p className="text-muted">
             Aucun article pour le moment. Revenez bientôt !
           </p>
         ) : (
-          <div className="flex flex-col gap-6">
+          <div className="divide-y divide-border border-b border-border">
             {posts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group rounded-xl border border-zinc-200 bg-zinc-50/50 p-6 transition hover:border-cyan-500/50 dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="group block py-8 first:pt-2"
               >
-                <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
                   <time dateTime={post.date}>
                     {formatPostDate(post.date)}
                   </time>
-                  <span className="text-zinc-300 dark:text-zinc-700">·</span>
+                  <span aria-hidden="true">·</span>
                   <span>{readingTime(post.contentHtml)}</span>
                 </div>
 
-                <h2 className="mt-3 text-xl font-bold text-foreground transition group-hover:text-cyan-400">
+                <h2 className="mt-2.5 font-serif text-2xl font-medium leading-snug tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent sm:text-3xl">
                   {post.title}
                 </h2>
 
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2.5 text-base leading-[1.6] text-muted">
                   {post.description}
                 </p>
 
@@ -99,7 +96,7 @@ export default async function BlogPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-lg bg-zinc-100 px-3 py-1 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        className="rounded border border-border bg-surface px-2.5 py-0.5 text-xs text-muted"
                       >
                         {tag}
                       </span>

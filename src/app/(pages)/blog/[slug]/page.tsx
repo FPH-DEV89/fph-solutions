@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
   };
 
   return (
-    <article className="min-h-screen bg-background text-foreground transition-colors duration-300">
+    <article className="min-h-screen bg-background text-foreground">
       {/* Back link & JSON-LD */}
       <div className="mx-auto max-w-4xl px-6 pt-10">
         <script
@@ -138,33 +138,21 @@ export default async function BlogPostPage({ params }: Props) {
         />
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-zinc-500 transition hover:text-cyan-400 dark:text-zinc-400"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
         >
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
-            />
-          </svg>
+          <span aria-hidden="true">←</span>
           Retour au blog
         </Link>
       </div>
 
       {/* Hero / Header */}
-      <header className="mx-auto max-w-4xl px-6 pb-8 pt-8">
+      <header className="mx-auto max-w-4xl px-6 pb-8 pt-6">
         {post.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-zinc-200 bg-zinc-100 px-3 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                className="rounded border border-border bg-surface px-2.5 py-0.5 text-xs text-muted"
               >
                 {tag}
               </span>
@@ -172,13 +160,13 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         )}
 
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.12] tracking-[-0.02em] text-foreground sm:text-5xl">
           {post.title}
         </h1>
 
-        <div className="mt-4 flex items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+        <div className="mt-4 flex items-center gap-3 text-sm text-muted">
           <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-          <span className="text-zinc-300 dark:text-zinc-700">·</span>
+          <span aria-hidden="true">·</span>
           <span>{readingTime(post.contentHtml)}</span>
         </div>
       </header>
@@ -186,7 +174,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Hero Image */}
       {post.image?.startsWith("/") && !post.image?.startsWith("//") && (
         <section className="mx-auto max-w-4xl px-6 pb-12">
-          <div className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-xl relative aspect-video">
+          <div className="relative aspect-video overflow-hidden rounded-md border border-border bg-surface">
             <Image
               src={post.image}
               alt={post.title}
@@ -202,7 +190,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Markdown Content */}
       <div className="mx-auto max-w-4xl px-6 pb-24">
         <div
-          className="blog-prose border-t border-zinc-200 pt-8 dark:border-zinc-800"
+          className="blog-prose border-t border-border pt-8"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
       </div>

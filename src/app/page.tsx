@@ -48,30 +48,25 @@ export default function HomePage() {
       <Hero />
 
       {/* Projects Section */}
-      <section id="projects" className="bg-background py-20 sm:py-24 transition-colors duration-300">
+      <section id="projects" className="border-t border-border bg-background py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="mb-14 text-center">
-            <p className="mb-3 text-sm font-medium uppercase tracking-widest text-[#00d4ff]">
-              Portfolio
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <div className="mb-12 max-w-2xl">
+            <h2 className="font-serif text-4xl font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-[2.75rem]">
               Mes projets
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-zinc-400">
+            <p className="mt-4 text-[17px] leading-[1.6] text-muted sm:text-[18px]">
               Applications métier, sites vitrine, outils de productivité — chaque
               projet est pensé pour être performant et visuellement soigné.
             </p>
           </div>
           <ProjectCarousel projects={featuredProjects} />
-          <div className="mt-8 text-center">
+          <div className="mt-10 border-t border-border pt-10">
             <Link
               href="/projets"
-              className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-6 py-3 text-sm font-medium text-zinc-600 transition hover:border-[#00d4ff] hover:text-[#00d4ff] dark:border-zinc-700 dark:text-zinc-300"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-surface"
             >
               Voir tous mes projets
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
