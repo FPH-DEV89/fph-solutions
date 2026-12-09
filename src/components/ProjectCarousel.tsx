@@ -15,7 +15,6 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
     <div className="divide-y divide-border border-t border-border">
       {projects.map((project, index) => {
         const isReversed = index % 2 === 1
-        const numberLabel = String(index + 1).padStart(2, "0")
 
         return (
           <article
@@ -49,7 +48,7 @@ export default function ProjectCarousel({ projects }: ProjectCarouselProps) {
             {/* Editorial Copy */}
             <div className={isReversed ? "lg:col-span-5 lg:order-1" : "lg:col-span-5"}>
               <p className="text-sm text-muted">
-                {numberLabel} — {project.year}
+                {project.year}
               </p>
 
               <h3 className="mt-3 font-serif text-3xl font-medium leading-[1.15] tracking-[-0.015em] text-foreground sm:text-4xl">
