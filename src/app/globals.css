@@ -3,25 +3,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f5f2ec;
-  --fg: #1b1a17;
-  --muted: #5f5b52;
-  --border: #d9d4c9;
-  --surface: #ece7dd;
-  --accent: #c2410c;
-  --accent-hover: #a63609;
-  --accent-fg: #f5f2ec;
+  --bg: #d8b988;
+  --fg: #1e150b;
+  --muted: #4b3a22;
+  --border: #3a2a14;
+  --surface: #f3e9d2;
+  --accent: #8e1606;
+  --accent-hover: #6f1104;
+  --accent-fg: #fbf3e1;
 }
 
 .dark {
-  --bg: #14130f;
-  --fg: #ece8de;
-  --muted: #a29d90;
-  --border: #2e2c25;
-  --surface: #1c1b16;
-  --accent: #e8793f;
-  --accent-hover: #f18c56;
-  --accent-fg: #14130f;
+  --bg: #1a130b;
+  --fg: #f0e2c2;
+  --muted: #c2ad86;
+  --border: #6b5636;
+  --surface: #271d12;
+  --accent: #ff6a4a;
+  --accent-hover: #ff8468;
+  --accent-fg: #1a130b;
 }
 
 @theme inline {
@@ -34,7 +34,11 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-fg);
   --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-newsreader);
+  --font-serif: var(--font-display);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
   --font-mono: var(--font-geist-mono);
 }
 
@@ -72,8 +76,47 @@ body {
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--accent) 22%, transparent);
-  color: inherit;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Etiquette kraft: papier clair, filet encre, perforation */
+.label-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  outline: 1px dashed var(--border);
+  outline-offset: 5px;
+}
+
+/* Tampon: bouton principal incline, s'enfonce au clic */
+.stamp {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  padding: 0.5rem 1.75rem;
+  border: 3px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  rotate: -3deg;
+  transition: scale 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s;
+}
+.stamp:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+  scale: 1.04;
+}
+.stamp:active {
+  scale: 0.96;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Newsreader } from "next/font/google"
+import { Geist, Geist_Mono, Big_Shoulders } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 })
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+const display = Big_Shoulders({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 })
@@ -105,13 +105,13 @@ export default function RootLayout({
     ],
   }
   return (
-    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable}`}>
+    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} ${display.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                if (localStorage.theme === 'light') {
+                if (localStorage.theme !== 'dark') {
                   document.documentElement.classList.remove('dark')
                 } else {
                   document.documentElement.classList.add('dark')
