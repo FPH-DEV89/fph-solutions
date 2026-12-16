@@ -1,79 +1,67 @@
 "use client"
 
-import type { ReactNode } from "react"
+import Image from "next/image"
+import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
-
-const FIELDS = [
-  ["De", "FPH Solutions"],
-  ["Pour", "Artisans et TPE"],
-  ["Contenu", "Application web, SAV, site vitrine, automatisation et IA"],
-  ["Devis", "Gratuit, sans engagement"],
-] as const
-
-// Decorative barcode: fixed bar widths, no data.
-const BARS = [2, 1, 3, 1, 1, 2, 3, 1, 2, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2]
-
-function barcode() {
-  const rects: ReactNode[] = []
-  let x = 0
-  BARS.forEach((w, i) => {
-    if (i % 2 === 0) rects.push(<rect key={i} x={x} width={w} height={24} fill="currentColor" />)
-    x += w + 1
-  })
-  return { rects, width: x }
-}
 
 export default function Hero() {
   const reduce = useReducedMotion()
-  const { rects, width } = barcode()
 
   return (
     <section className="bg-background pt-12 pb-20 sm:pt-20 sm:pb-28">
-      <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-7">
-          <h1 className="font-serif text-[3.75rem] font-extrabold leading-[0.95] tracking-[-0.01em] text-foreground sm:text-[5.5rem] lg:text-[6rem]">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-3xl">
+          <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[4rem] lg:text-[4.75rem]">
             Solutions logicielles sur mesure
           </h1>
           <p className="mt-6 max-w-xl text-[17px] leading-[1.6] text-muted sm:text-[18px]">
             Applications web sur mesure avec Next.js, React et TypeScript. Solutions SAV, sites vitrine, automatisation et IA.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
-            <motion.a
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a
               href="#contact"
-              className="stamp"
-              initial={reduce ? false : { opacity: 0, scale: 1.25 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex min-h-[48px] items-center rounded-lg bg-accent px-6 text-base font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
             >
-              Demander un devis
-            </motion.a>
+              Demander un devis gratuit
+            </a>
             <a
               href="#projects"
-              className="inline-flex min-h-[44px] items-center text-base font-medium text-foreground underline decoration-2 underline-offset-4 transition-colors hover:text-accent"
+              className="inline-flex min-h-[44px] items-center text-base font-medium text-foreground underline decoration-border decoration-2 underline-offset-4 transition-colors hover:decoration-accent"
             >
               Voir mes projets
             </a>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <dl className="label-sheet p-6 sm:p-8">
-            {FIELDS.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-border py-3 first:pt-0">
-                <dt className="font-serif text-lg font-bold uppercase tracking-[0.02em] text-muted">{k}</dt>
-                <dd className="text-[17px] leading-snug text-foreground">{v}</dd>
-              </div>
-            ))}
-            <svg
-              aria-hidden="true"
-              viewBox={`0 0 ${width} 24`}
-              preserveAspectRatio="none"
-              className="mt-6 h-12 w-full text-foreground"
-            >
-              {rects}
-            </svg>
-          </dl>
-        </div>
+        <motion.figure
+          className="mt-14 sm:mt-16"
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Link
+            href="/projets/trackrma"
+            className="block overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_60px_-24px_rgba(14,23,39,0.35)]"
+          >
+            <div className="flex items-center gap-2 border-b border-border px-4 py-3" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-border" />
+              <span className="h-2.5 w-2.5 rounded-full bg-border" />
+              <span className="h-2.5 w-2.5 rounded-full bg-border" />
+            </div>
+            <Image
+              src="/projects/trackrma.webp"
+              alt="Trackrma, application SAV développée par FPH Solutions"
+              width={1600}
+              height={900}
+              priority
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              className="h-auto w-full"
+            />
+          </Link>
+          <figcaption className="mt-3 text-sm text-muted">
+            Trackrma, application SAV. Un projet réel livré par FPH Solutions.
+          </figcaption>
+        </motion.figure>
       </div>
     </section>
   )
