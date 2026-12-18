@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { SITE_URL } from "@/lib/site"
-import Hero from "@/components/Hero"
+import Hero from "@/components/HeroScroll"
 import ProjectCarousel from "@/components/ProjectCarousel"
 import ServicesSection from "@/components/Services"
 import FAQSection from "@/components/FAQ"
